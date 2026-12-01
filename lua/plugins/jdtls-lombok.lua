@@ -51,25 +51,31 @@ return {
       -- ============================================================
       -- Java runtimes (instalados vía mise)
       -- ============================================================
-      -- IMPORTANTE: JDTLS DEBE arrancarse con un Java >= 17. Si usamos el
-      -- `java` del PATH, mise puede resolverlo a la versión que pinea el
-      -- proyecto (p.ej. un legacy con Java 8), y JDTLS crashea con
+      -- IMPORTANTE: JDTLS corre con su propio Java, no con el del proyecto. Si
+      -- usamos el `java` del PATH, mise puede resolverlo a la versión que pinea
+      -- el proyecto (p.ej. un legacy con Java 8), y JDTLS crashea con
       -- "Unrecognized option: --add-modules=ALL-SYSTEM".
-      -- Por eso fijamos un launcher explícito (temurin-21).
+      -- Por eso fijamos un launcher explícito.
       local mise_java = home .. "/.local/share/mise/installs/java/"
       local function java_home(name)
         local p = mise_java .. name
         return (vim.uv or vim.loop).fs_stat(p) and p or nil
       end
 
-      -- Launcher de JDTLS: primer Java >= 17 que exista.
-      local launcher_home = java_home("temurin-21") or java_home("oracle-17")
+      -- Launcher de JDTLS. En la 1.63.0 sus bundles de Eclipse exigen Java 25
+      -- y con uno menor el servidor sale con código 13 sin decir por qué. Mason
+      -- lo mantiene en la última versión, así que no hay respaldo a un JDK viejo.
+      local launcher_home = java_home("temurin-25")
+      if not launcher_home then
+        vim.notify("jdtls necesita Java 25: mise install java@temurin-25", vim.log.levels.ERROR)
+      end
       local java_bin = launcher_home and (launcher_home .. "/bin/java") or "java"
 
       -- Runtimes que JDTLS ofrece a los proyectos (compilación/ejecución).
       -- Cada proyecto usa el que corresponda a su sourceCompatibility.
       local runtimes = {}
       local runtime_map = {
+        { name = "JavaSE-25", dir = "temurin-25" },
         { name = "JavaSE-21", dir = "temurin-21" },
         { name = "JavaSE-17", dir = "oracle-17" },
         { name = "JavaSE-11", dir = "zulu-11" },
@@ -117,7 +123,7 @@ return {
 
       local config = {
         cmd = {
-          java_bin, -- Java >= 17 fijo (temurin-21), no el del PATH/mise del proyecto
+          java_bin, -- launcher fijo (temurin-25), no el del PATH/mise del proyecto
           "-Declipse.application=org.eclipse.jdt.ls.core.id1",
           "-Dosgi.bundles.defaultStartLevel=4",
           "-Declipse.product=org.eclipse.jdt.ls.core.product",
