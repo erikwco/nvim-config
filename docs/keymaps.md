@@ -248,6 +248,9 @@ Configs disponibles al continuar: **.NET** "Launch (autodiscover .csproj)" y "At
 | `<leader>jv` / `jc` / `jm` (n y visual) | Extraer variable / constante / método |
 | `<leader>jtc` / `<leader>jtm` | Test de la clase / del método (JDTLS) |
 | `<leader>juc` | Actualizar config del proyecto |
+| `<leader>jws` / `<leader>jwx` / `<leader>jwr` | WebLogic local: arrancar con depurador (:8453) / detener / reiniciar |
+| `<leader>jwd` | WebLogic: compilar el proyecto IntelliJ y redesplegar su WAR |
+| `<leader>jwl` / `<leader>jwa` | WebLogic: salida del servidor / adjuntar depurador |
 | `<leader>mr` / `<leader>md` / `<leader>mh` | Maven: spring-boot:run / con JDWP :5005 / en split |
 | `<leader>mb` / `mt` / `mc` / `mi` | Maven: package / test / clean / clean install -DskipTests |
 | `<leader>mp` | Maven: run en un módulo (`-pl`) |

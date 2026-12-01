@@ -1451,6 +1451,8 @@ kulala (`.http`) sirve para pegarle a API Gateway.
 | [`lua/config/autocmds.lua`](../lua/config/autocmds.lua) | `preserve_blank_indent` + `auto_view` (folds/cursor) + spell off en docs |
 | [`lua/config/options.lua`](../lua/config/options.lua) | Indentación (Dart=2), folds, listchars, NormalFloat bg sólido |
 | [`scripts/gen-eclipse-classpath.sh`](../scripts/gen-eclipse-classpath.sh) | Genera `.classpath`/`.project` para proyectos IntelliJ legacy (JDTLS) |
+| [`scripts/wls.py`](../scripts/wls.py) | WebLogic local para proyectos IntelliJ legacy: `build`, `deploy`, `start`, `stop`, `restart`, `status`, `log` |
+| [`lua/plugins/weblogic.lua`](../lua/plugins/weblogic.lua) | Atajos `<leader>jw*` sobre `scripts/wls.py` + attach del depurador |
 | LazyVim extra `lang.dotnet` | csharpier, netcoredbg adapter base, treesitter c_sharp, neotest-vstest |
 | LazyVim extra `lang.docker` | dockerls + compose LSP + hadolint (Dockerfile / compose) |
 
