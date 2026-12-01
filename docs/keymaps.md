@@ -2,7 +2,7 @@
 
 Referencia completa de mi config LazyVim: defaults de LazyVim/snacks, extras activos y atajos propios.
 `<leader>` = **Espacio**. Con which-key, pulsa `<leader>` y espera para ver el mapa; `<leader>sk` busca cualquier atajo por descripción; `<leader>?` lista los del buffer actual.
-Generado el 2026-11-06 (rama `refactor/config-cleanup`).
+Generado el 2026-11-30.
 
 Prefijos propios: `G` Gradle · `m` Maven · `;` .NET · `F` Flutter · `A` AWS · `M` SSHFS · `j` Java · `Q` Base de datos · `T` Terminales · `gv` Diffview · `v` VimWiki.
 
